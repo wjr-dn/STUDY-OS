@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="STUDY OS — Personal Learning System">
+  <title>STUDY OS — Personal Learning System</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">S.</div><div><strong>STUDY OS</strong><small>PERSONAL LEARNING SYSTEM</small></div></div>
+    <div class="top-actions"><span id="todayLabel"></span><button class="button subtle" id="exportBtn">导出备份</button><label class="button subtle file-label">导入备份<input id="importFile" type="file" accept="application/json"></label></div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-title">工作台</div>
+      <button class="nav active" data-view="dashboard">◫ <span>今日总览</span></button>
+      <button class="nav" data-view="tasks">☑ <span>学习任务</span></button>
+      <button class="nav" data-view="knowledge">▤ <span>知识点</span></button>
+      <button class="nav" data-view="mistakes">↗ <span>错题与薄弱点</span></button>
+      <button class="nav" data-view="review">◷ <span>每日复盘</span></button>
+      <div class="side-note"><strong>Build yourself, step by step.</strong><p>稳步积累，让每一次学习都留下痕迹。</p></div>
+    </aside>
+    <section class="content">
+      <section class="view active" id="view-dashboard">
+        <div class="page-heading"><div><p class="eyebrow">YOUR LEARNING SPACE</p><h1>今天，向前一步。</h1><p class="muted">不追求完美的一天，只完成眼前最重要的一步。</p></div></div>
+        <div class="stats">
+          <article class="stat"><span>今日任务</span><strong id="statTotal">0</strong><small>项计划</small></article>
+          <article class="stat"><span>已完成</span><strong id="statDone">0</strong><small>项完成</small></article>
+          <article class="stat"><span>计划时长</span><strong id="statHours">0h</strong><small>今日投入</small></article>
+          <article class="stat"><span>知识点</span><strong id="statKnowledge">0</strong><small>条记录</small></article>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h2>今日任务</h2><p class="muted">把注意力放在下一件具体的事上。</p></div><button class="button primary" data-go="tasks">＋ 添加任务</button></div><div id="dashboardTasks" class="task-list empty">今天还没有安排任务。添加一项小任务，开始行动吧。</div></div>
+        <div class="two-col">
+          <div class="panel"><h2>最近的知识积累</h2><div id="recentKnowledge" class="simple-list empty">记录一个今天学会的知识点。</div></div>
+          <div class="panel"><h2>学习提醒</h2><p class="muted">听懂不等于掌握。合上资料，尝试自己解释；隔一段时间再回忆，并用题目检验。</p><p class="tip">建议复习节奏：当天 → 第 2 天 → 第 4 天 → 第 7 天。根据实际遗忘情况调整。</p></div>
+        </div>
+      </section>
+      <section class="view" id="view-tasks">
+        <div class="page-heading"><div><p class="eyebrow">PLAN & DO</p><h1>学习任务</h1><p class="muted">任务拆得越具体，越容易开始。</p></div></div>
+        <div class="panel">
+          <form id="taskForm" class="form-grid">
+            <label>任务名称<input id="taskTitle" required maxlength="100" placeholder="例如：复习线性表的插入与删除"></label>
+            <label>课程<select id="taskCourse"><option>408</option><option>数学</option><option>英语</option><option>机器人工程</option><option>专业课</option><option>其他</option></select></label>
+            <label>预计时长（分钟）<input id="taskMinutes" type="number" min="5" max="1440" value="60"></label>
+            <label>优先级<select id="taskPriority"><option value="高">高</option><option value="中" selected>中</option><option value="低">低</option></select></label>
+            <button class="button primary form-submit" type="submit">添加到今日任务</button>
+          </form>
+        </div>
+        <div class="panel"><div class="panel-head"><h2>任务清单</h2><span class="muted" id="taskCount"></span></div><div id="taskList" class="task-list empty">还没有任务。</div></div>
+      </section>
+      <section class="view" id="view-knowledge">
+        <div class="page-heading"><div><p class="eyebrow">ACTIVE RECALL</p><h1>知识点</h1><p class="muted">记录你能否独立讲清楚，而不只是看起来熟悉。</p></div></div>
+        <div class="panel"><form id="knowledgeForm" class="form-grid">
+          <label>知识点名称<input id="knowledgeTitle" required maxlength="120" placeholder="例如：递归的基本思想"></label>
+          <label>所属课程<select id="knowledgeCourse"><option>408</option><option>数学</option><option>英语</option><option>机器人工程</option><option>专业课</option><option>其他</option></select></label>
+          <label class="wide">自己的解释 / 关键理解<textarea id="knowledgeNote" rows="3" placeholder="用自己的话写下核心原理……"></textarea></label>
+          <label>掌握程度<select id="knowledgeLevel"><option value="1">L1 · 刚接触</option><option value="2">L2 · 看懂了</option><option value="3">L3 · 能独立解释</option><option value="4">L4 · 能熟练应用</option></select></label>
+          <button class="button primary form-submit" type="submit">保存知识点</button>
+        </form></div>
+        <div class="panel"><h2>知识点记录</h2><div id="knowledgeList" class="simple-list empty">还没有知识点记录。</div></div>
+      </section>
+      <section class="view" id="view-mistakes">
+        <div class="page-heading"><div><p class="eyebrow">LEARN FROM ERRORS</p><h1>错题与薄弱点</h1><p class="muted">错题不是失败记录，而是下一轮学习的路线图。</p></div></div>
+        <div class="panel"><form id="mistakeForm" class="form-grid">
+          <label>题目 / 薄弱点<input id="mistakeTitle" required maxlength="150" placeholder="例如：递归时间复杂度分析"></label>
+          <label>所属课程<select id="mistakeCourse"><option>408</option><option>数学</option><option>英语</option><option>机器人工程</option><option>专业课</option><option>其他</option></select></label>
+          <label>错误原因<select id="mistakeReason"><option>概念不清</option><option>审题失误</option><option>方法不会</option><option>计算错误</option><option>记忆不牢</option><option>时间分配</option><option>其他</option></select></label>
+          <label class="wide">正确思路 / 下次提醒<textarea id="mistakeNote" rows="3" placeholder="这道题正确的切入点是什么？下次要注意什么？"></textarea></label>
+          <button class="button primary form-submit" type="submit">记录薄弱点</button>
+        </form></div>
+        <div class="panel"><h2>待攻克清单</h2><div id="mistakeList" class="simple-list empty">暂时没有记录。</div></div>
+      </section>
+      <section class="view" id="view-review">
+        <div class="page-heading"><div><p class="eyebrow">REFLECT & RESET</p><h1>每日复盘</h1><p class="muted">客观记录，不批评自己。复盘是为了让明天更容易开始。</p></div></div>
+        <div class="panel"><form id="reviewForm" class="form-grid">
+          <label>今天的精神状态<select id="reviewMood"><option>精力充足</option><option selected>一般</option><option>有些疲惫</option><option>焦虑 / 难以专注</option></select></label>
+          <label class="wide">今天完成了什么？<textarea id="reviewDone" rows="3" placeholder="写下具体完成的事情……"></textarea></label>
+          <label class="wide">今天遇到的困难 / 新发现<textarea id="reviewLearned" rows="3" placeholder="哪些地方还不理解？有什么新的发现？"></textarea></label>
+          <label class="wide">明天最重要的一步<textarea id="reviewNext" rows="2" placeholder="明天开始后，第一件要做的具体事情……"></textarea></label>
+          <button class="button primary form-submit" type="submit">保存今日复盘</button>
+        </form></div>
+        <div class="panel"><h2>历史复盘</h2><div id="reviewList" class="simple-list empty">还没有复盘记录。</div></div>
+      </section>
+      <footer>STUDY OS v0.1 <span>数据仅保存在当前浏览器设备中</span></footer>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
+</body>
+</html>
